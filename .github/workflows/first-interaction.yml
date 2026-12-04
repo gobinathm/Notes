@@ -37,7 +37,7 @@ jobs:
 
             Thank you for your inaugural contribution to notes.gobinath.com. Before a maintainer reviews it, double-check the essentials:
 
-            - `pnpm install` (once) and `pnpm run verify` catch broken links, privacy issues and markdown problems locally.
+            - `npm install` (once) and `npm run verify` catch broken links, privacy issues and markdown problems locally.
             - Reference the relevant certification file(s) in your description so reviewers can follow along.
             - Add screenshots, diagrams, or context if you touched visual assets in `public/` or `resources/`.
 

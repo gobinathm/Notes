@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // No-JS smoke test (gobinath.com docs/DESIGN.md §8). VitePress pre-renders every page to HTML, so if
 // the built files contain the content, visitors without JavaScript can read it.
-// Run after `pnpm docs:build`: pnpm smoke
+// Run after `npm run docs:build`: npm run smoke
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ const walk = (d, out = []) => {
 };
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
 
-if (!existsSync(dist)) { console.error('[smoke] dist missing: run `pnpm docs:build` first'); process.exit(1); }
+if (!existsSync(dist)) { console.error('[smoke] dist missing: run `npm run docs:build` first'); process.exit(1); }
 const pages = walk(dist).filter((p) => p.endsWith('.html'));
 if (pages.length < 20) problems.push(`only ${pages.length} pages built`);
 

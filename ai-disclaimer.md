@@ -21,7 +21,7 @@ head:
 
 # AI Disclaimer
 
-*Last Updated: February 11, 2026*
+*Last Updated: December 3, 2026*
 
 ## What the AI Study Assistant Does
 
@@ -39,7 +39,9 @@ When you use the assistant:
 3. The proxy forwards the request to **Google Gemini** (an AI language model) for processing
 4. The response is returned to your browser and displayed
 
-The proxy server is a **Cloudflare Worker** that validates requests and enforces rate limits. It keeps no questions or page content. To enforce rate limits it counts requests per IP address in memory only; the counts are never written to storage and reset when the Worker restarts. Blocked requests are logged only as an event type and time, without your IP address or question.
+The proxy server is a **Cloudflare Worker**. Before each AI request, a Cloudflare Turnstile challenge is verified server-side. Cloudflare processes browser and network signals for abuse prevention; see [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/). The challenge loads only when you request AI help.
+
+The proxy keeps no questions or page content. Per-IP counters stay in bounded memory and reset on Worker replacement. A separate durable counter stores only the UTC date and total number of AI attempts, with a default site-wide limit of 200 per day. It stores no IP addresses, question text or challenge tokens. Blocked requests are logged only as an event type and time, without your IP address or question. Verification or quota failures temporarily disable AI responses; study notes remain readable.
 
 ## What I DON'T Store
 

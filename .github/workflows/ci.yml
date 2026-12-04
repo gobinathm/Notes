@@ -26,28 +26,26 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 10.24.0
-          run_install: false
-
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-          cache: pnpm
+          cache: npm
 
-      - run: pnpm install --frozen-lockfile
+      - name: Setup npm
+        run: npm install --global npm@11.20.0 --ignore-scripts
+
+      - run: npm ci
 
       - name: Build (also catches broken links)
-        run: pnpm docs:build
+        run: npm run docs:build
 
       - name: Privacy check (GPS in images, third-party loads, private terms)
-        run: pnpm privacy
+        run: npm run privacy
         env:
           PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
 
       - name: No-JS smoke test (pages readable, dark by default, no third-party iframes)
-        run: pnpm smoke
+        run: npm run smoke
 
   worker:
     name: Worker dry run
@@ -60,9 +58,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
+      - name: Setup npm
+        run: npm install --global npm@11.20.0 --ignore-scripts
+
       - name: Bundle without deploying
         working-directory: worker
-        run: npx --yes wrangler@4 deploy --dry-run --outdir dist
+        run: npm ci && npm test && npx --no-install wrangler deploy --dry-run --outdir dist
 
   workflows:
     name: Workflow lint (actionlint, zizmor)

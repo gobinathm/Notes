@@ -1,6 +1,6 @@
 name = "gemini-proxy"
 main = "src/index.js"
-compatibility_date = "2024-12-01"
+compatibility_date = "2026-12-01"
 workers_dev = true
 
 # Secret: GEMINI_API_KEY
@@ -8,3 +8,15 @@ workers_dev = true
 
 [vars]
 ENVIRONMENT = "production"
+
+AI_DAILY_LIMIT = "200"
+
+[[durable_objects.bindings]]
+name = "AI_BUDGET"
+class_name = "AIBudget"
+
+[[migrations]]
+tag = "v1-ai-budget"
+new_sqlite_classes = ["AIBudget"]
+
+# TURNSTILE_SECRET_KEY is a Worker secret, supplied by the deployment workflow.
