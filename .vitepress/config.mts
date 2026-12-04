@@ -83,6 +83,9 @@ export default defineConfig({
 
   // Head tags for SEO
   head: [
+    // GitHub Pages does not apply Cloudflare's _headers file. Meta CSP covers documents.
+    ['meta', { 'http-equiv': 'Content-Security-Policy', content: "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://gemini-proxy.gobinathm.workers.dev https://api-gateway.umami.dev https://challenges.cloudflare.com; img-src 'self' data: https:; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'" }],
+    ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
     ['link', { rel: 'icon', href: '/favicon.ico' }],
     ['meta', { name: 'robots', content: 'index, follow' }],
     ['meta', { name: 'theme-color', content: '#0b0b0a' }],

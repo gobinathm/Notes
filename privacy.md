@@ -5,7 +5,7 @@ description: Privacy policy for Tech Certification Study Notes
 
 # Privacy Policy
 
-*Last Updated: January 14, 2026*
+*Last Updated: December 3, 2026*
 
 ## What I Track
 
@@ -18,11 +18,11 @@ I use **Umami Analytics** (hosted in the EU) to understand how visitors use my s
 
 ## What I DON'T Track
 
-- ❌ **No personal information** - I don't know who you are
-- ❌ **No cookies** - I don't store anything on your device
+- ❌ **No personal profiles** - I do not build advertising profiles
+- ❌ **No analytics cookies** - Umami does not use tracking cookies; the site uses local storage for preferences and study progress
 - ❌ **No IP addresses** - I don't store identifying information
 - ❌ **No cross-site tracking** - I don't follow you around the internet
-- ❌ **No selling data** - I never share or sell any data
+- ❌ **No selling data** - I do not sell visitor data; AI and verification requests are processed by the providers described below
 
 ## Why I Track
 
@@ -33,7 +33,7 @@ I track basic usage statistics to:
 
 ## Your Rights
 
-Since I don't collect personal data, there's nothing to delete or access. You're completely anonymous when visiting this site.
+Analytics does not identify individual visitors. Optional AI use involves the processing described below; avoid including personal or sensitive information in questions.
 
 ## Analytics Provider
 
@@ -42,6 +42,10 @@ I use [Umami Analytics](https://umami.is/), an open-source, privacy-focused anal
 - No cookies
 - Data stored in EU
 - Anonymous by design
+
+## AI Assistant Abuse Prevention
+
+When you request AI help, Cloudflare Turnstile processes browser and network signals to verify the request. This is separate from Umami analytics. The Worker verifies each token before sending page text and your question to Gemini. A durable daily counter stores only a UTC date and aggregate request count; per-IP rate-limit counters remain temporary in-memory data. See the [AI disclaimer](/ai-disclaimer) and [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/) for details.
 
 ## External Links
 
@@ -53,4 +57,4 @@ Open an issue on [GitHub](https://github.com/gobinathm/Notes/issues).
 
 ---
 
-**Summary:** I count visitors anonymously to improve study materials. No personal data, no cookies, no cross-site tracking.
+**Summary:** I count visitors anonymously to improve study materials. No advertising profiles or cross-site tracking. Optional AI requests use the providers described above.

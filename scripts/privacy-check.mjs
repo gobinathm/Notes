@@ -7,7 +7,7 @@
 //      separated). Locally, put them in .privacy-terms (gitignored).
 //
 // Copied from gobinath.com (docs/DESIGN.md §5); keep the two in sync.
-// Run after `pnpm docs:build`: pnpm privacy
+// Run after `npm run docs:build`: npm run privacy
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, extname, relative } from 'node:path';
@@ -75,6 +75,7 @@ for (const f of contentDirs.flatMap((d) => walk(d))) {
 const ALLOWED_HOSTS = [
   /(^|\.)gobinath\.com$/,
   /^gemini-proxy\.gobinathm\.workers\.dev$/, // AI study assistant proxy (worker/)
+  /^challenges\.cloudflare\.com$/,          // Turnstile, loaded only for an AI request
   /^cloud\.umami\.is$/,                     // privacy-friendly analytics
   /^api-gateway\.umami\.dev$/,              // Umami collector (preconnect)
   // VitePress keeps a fallback for social-link icons it doesn't bundle. The only icon used
@@ -82,7 +83,7 @@ const ALLOWED_HOSTS = [
   /^api\.iconify\.design$/,
 ];
 const dist = join(root, '.vitepress', 'dist');
-if (!existsSync(dist)) problems.push('dist missing: run `pnpm docs:build` first');
+if (!existsSync(dist)) problems.push('dist missing: run `npm run docs:build` first');
 for (const f of walk(dist).filter((p) => /\.(html|css|js)$/.test(p))) {
   const s = readFileSync(f, 'utf8');
   const urls = [
