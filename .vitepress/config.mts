@@ -115,7 +115,7 @@ export default defineConfig({
     // Fonts: Archivo, Newsreader, JetBrains Mono, self-hosted through Fontsource (imported in theme/index.ts)
 
     // Umami Analytics (Privacy-First)
-    ['link', { rel: 'preconnect', href: 'https://api-gateway.umami.dev' }],
+    ['link', { rel: 'preconnect', href: 'https://gateway.umami.is' }],
     ['script', {
       defer: '',
       src: 'https://cloud.umami.is/script.js',
@@ -131,8 +131,9 @@ export default defineConfig({
 
     // Navigation
     nav: [
-      { text: 'Home', link: 'https://gobinath.com' },
-      { text: 'Thoughts', link: 'https://thoughts.gobinath.com' },
+      // rel: VitePress defaults to noreferrer, which hides from gobinath.com that a visit came from here
+      { text: 'Home', link: 'https://gobinath.com', rel: 'noopener' },
+      { text: 'Thoughts', link: 'https://thoughts.gobinath.com', rel: 'noopener' },
       {
         text: 'Microsoft',
         items: [
@@ -441,7 +442,7 @@ export default defineConfig({
     // Footer
     footer: {
       message: 'Happy Studying! 🚀 • Privacy-friendly analytics — no cookies, no personal data<br><a href="/privacy">Privacy Policy</a> • <a href="/ai-disclaimer">AI Disclaimer</a> • <a href="https://github.com/gobinathm/Notes/issues" target="_blank">Report an issue</a>',
-      copyright: '<span class="cursive-text">Made with ❤️ and too much ☕ by <span class="gradient-text">Gobi</span></span>'
+      copyright: '<span class="cursive-text">Made with ❤️ and too much ☕ by <a href="https://gobinath.com" rel="noopener" data-umami-event="footer-to-home"><span class="gradient-text">Gobi</span></a></span>'
     },
 
     // Search

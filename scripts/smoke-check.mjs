@@ -33,6 +33,12 @@ for (const p of pages) {
   if (!/<h1[\s>]/.test(html)) problems.push(`${rel}: no <h1>`);
   if (rel.startsWith('certifications/') && !rel.endsWith('certifications/index.html') && text(html).split(/\s+/).length < 120)
     problems.push(`${rel}: under 120 words of readable text`);
+  // The author note is the only in-page path to gobinath.com. noreferrer would hide where visits come from.
+  if (rel.startsWith('certifications/')) {
+    const link = html.match(/<a[^>]*data-umami-event="author-note-to-home"[^>]*>/)?.[0];
+    if (!link) problems.push(`${rel}: author note missing`);
+    else if (/noreferrer/.test(link)) problems.push(`${rel}: author note link hides the referrer`);
+  }
 }
 
 for (const must of ['index.html', 'privacy.html', 'ai-disclaimer.html', 'sitemap.xml'])

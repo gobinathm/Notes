@@ -2,6 +2,7 @@
 import DefaultTheme from 'vitepress/theme'
 import ShareButtons from './ShareButtons.vue'
 import ExportPDF from './ExportPDF.vue'
+import AuthorNote from './AuthorNote.vue'
 import { defineAsyncComponent, computed, onMounted, onUnmounted } from 'vue'
 import { useData, useRoute } from 'vitepress'
 
@@ -86,6 +87,7 @@ onUnmounted(() => {
 <template>
   <Layout>
     <template #doc-after>
+      <AuthorNote v-if="isStudyContent" />
       <div class="doc-actions" v-if="showShare || showPdf">
         <div class="doc-actions-row">
           <ExportPDF v-if="showPdf" />
