@@ -29,6 +29,7 @@ export default defineConfig({
   // Exclude repository files from VitePress processing
   srcExclude: [
     '**/README.md', '**/CONTRIBUTING.md', '**/ADDING_CERTIFICATIONS.md', '.templates/**/*.md',
+    'worker/**/*.md', // Setup and security docs for the AI service, for maintainers
     // Not written yet, still template text. Remove this line to publish the PCEP notes.
     'certifications/python-institute/**/*.md',
   ],
