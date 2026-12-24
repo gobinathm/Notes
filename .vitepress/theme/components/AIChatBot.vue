@@ -76,6 +76,8 @@ function parseMarkdown(md) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
+  // Backslash escapes outside code (workflow\_dispatch): show the character, never as formatting
+  html = html.replace(/(```[\s\S]*?```|`[^`]+`)|\\([\\`*_{}[\]()#+\-.!|~])/g, (_, code, char) => code ?? `&#${char.charCodeAt(0)};`)
   // Code blocks (``` ... ```)
   html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
   // Inline code

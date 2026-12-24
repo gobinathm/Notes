@@ -2,7 +2,9 @@ packages:
   - .
 
 overrides:
-  sharp: ^0.35.3
+  sharp: ^0.35.5
+  undici: ^7.30.1
+  ws: ^8.23.0
 
 minimumReleaseAge: 7200
 

@@ -2,11 +2,15 @@ packages:
   - .
 
 overrides:
-  dompurify: ^3.4.12
+  dompurify: ^3.4.18
   esbuild: ^0.28.1
-  jspdf: ^4.2.0
-  postcss: 8.5.22
-  vite: 6.4.3
+  fflate: ^0.8.3
+  jspdf: ^4.2.1
+  nanoid: ^3.3.18
+  postcss: ^8.5.23
+  source-map-js: ^1.2.2
+  vite: ^6.4.6
+  vue: ^3.5.42
 
 minimumReleaseAge: 7200
 
