@@ -27,7 +27,11 @@ export default defineConfig({
   },
 
   // Exclude repository files from VitePress processing
-  srcExclude: ['**/README.md', '**/CONTRIBUTING.md', '**/ADDING_CERTIFICATIONS.md', '.templates/**/*.md'],
+  srcExclude: [
+    '**/README.md', '**/CONTRIBUTING.md', '**/ADDING_CERTIFICATIONS.md', '.templates/**/*.md',
+    // Not written yet, still template text. Remove this line to publish the PCEP notes.
+    'certifications/python-institute/**/*.md',
+  ],
 
   // Clean URLs without .html extension
   cleanUrls: true,

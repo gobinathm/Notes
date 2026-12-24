@@ -32,6 +32,8 @@ for (const p of pages) {
   if (rel === '404.html' || rel === 'certifications/index.html') continue;
   const title = (html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '').replace(/&(amp|quot|lt|gt|#39);/g, '_');
   if (!title || title.length > 70) problems.push(`${rel}: title is ${title.length} characters, keep it to 1-70`);
+  // Unfinished pages: hide them with srcExclude in .vitepress/config.mts until they're written
+  if (/\[(CERT-CODE|Certification Name)\]/i.test(title)) problems.push(`${rel}: still has template text in its title`);
   // There is no /search page; search opens in place
   if (html.includes('SearchAction')) problems.push(`${rel}: advertises a search page that does not exist`);
   if (!/<h1[\s>]/.test(html)) problems.push(`${rel}: no <h1>`);
