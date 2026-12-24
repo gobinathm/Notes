@@ -5,7 +5,7 @@ description: Privacy policy for Tech Certification Study Notes
 
 # Privacy Policy
 
-*Last Updated: January 14, 2026*
+*Last Updated: December 23, 2026*
 
 ## What I Track
 
@@ -15,6 +15,7 @@ I use **Umami Analytics** (hosted in the EU) to understand how visitors use my s
 - **Referrer sources** - How you found this site
 - **Country** - General geographic location (not city-level)
 - **Device type** - Desktop, mobile, or tablet
+- **Clicks on two links** - The links to gobinath.com in the author note and the footer
 
 ## What I DON'T Track
 
