@@ -1,5 +1,5 @@
 ---
-title: "Domain 3 - Deploy AI-powered Business Solutions"
+title: "AB-100 - Domain 3: Deploy AI-powered Business Solutions"
 description: "AB-100 Domain 3: Deploy, monitor, tune, test, govern, secure, and manage ALM for AI-powered business solutions"
 date: 2026-05-13
 tags: [microsoft, azure, ab-100, agentic-ai, deployment, alm, governance]

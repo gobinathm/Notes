@@ -1,5 +1,5 @@
 ---
-title: "AB-100 - Microsoft Agentic AI Business Solutions Architect"
+title: "AB-100 - Agentic AI Business Solutions Architect"
 description: "Study notes for AB-100 Microsoft Certified: Agentic AI Business Solutions Architect"
 date: 2026-05-13
 tags: [microsoft, azure, ab-100, agentic-ai, copilot-studio, microsoft-foundry, certification]

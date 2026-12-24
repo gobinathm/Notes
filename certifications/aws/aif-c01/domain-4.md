@@ -1,5 +1,5 @@
 ---
-title: "Domain 4 - Guidelines for Responsible AI"
+title: "AIF-C01 - Domain 4: Guidelines for Responsible AI"
 description: "AIF-C01 Domain 4: Fairness, explainability, privacy, safety, and AWS tools (14%)"
 head:
   - - meta

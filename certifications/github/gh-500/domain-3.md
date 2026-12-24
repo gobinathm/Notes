@@ -1,5 +1,5 @@
 ---
-title: "GH-500 - Domain 3: Configure and use dependency management"
+title: "GH-500 - Domain 3: Dependency Management"
 description: "GH-500 Domain 3: Dependency graph, Dependabot alerts, security updates, version updates, and dependency review action"
 head:
   - - meta

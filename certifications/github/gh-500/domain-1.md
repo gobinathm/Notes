@@ -1,5 +1,5 @@
 ---
-title: "GH-500 - Domain 1: Describe the GHAS security features and functionality"
+title: "GH-500 - Domain 1: GHAS Security Features"
 description: "GH-500 Domain 1: Overview of GitHub Advanced Security features, licensing, and availability"
 head:
   - - meta

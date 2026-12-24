@@ -1,5 +1,5 @@
 ---
-title: "Domain 2: Implement Generative AI Solutions"
+title: "AI-102 - Domain 2: Implement Generative AI Solutions"
 description: "Notes on Azure OpenAI, RAG, Prompt Flow, fine-tuning, and model evaluation for the AI-102 exam"
 head:
   - - meta

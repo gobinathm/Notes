@@ -1,5 +1,5 @@
 ---
-title: "AIP-C01 - AWS Certified Generative AI Developer – Professional"
+title: "AIP-C01 - AWS Generative AI Developer Professional"
 description: "Study notes for the AIP-C01 AWS Certified Generative AI Developer – Professional certification exam"
 head:
   - - meta

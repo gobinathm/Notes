@@ -1,5 +1,5 @@
 ---
-title: "Domain 5 - Security, Compliance, and Governance"
+title: "AIF-C01 - Domain 5: Security, Compliance, and Governance"
 description: "AIF-C01 Domain 5: Securing AI systems, compliance, and governance best practices (14%)"
 head:
   - - meta

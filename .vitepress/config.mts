@@ -1,9 +1,14 @@
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
+import { buildLlmsTxt } from './llms'
 
 const hostname = 'https://notes.gobinath.com'
 
 export default defineConfig({
   title: "Tech Certification Study Notes",
+  // Short ending so titles fit in search results; scripts/smoke-check.mjs enforces 70 characters
+  titleTemplate: ':title | Study Notes',
   description: "Comprehensive study notes for various technology certifications",
 
   // Dark by default for every visitor, with the toggle to switch to light (docs/DESIGN.md §3 on gobinath.com)
@@ -32,6 +37,11 @@ export default defineConfig({
     hostname
   },
 
+  // List the study pages for AI tools at /llms.txt, built from each page's title and description
+  async buildEnd({ outDir }) {
+    await writeFile(join(outDir, 'llms.txt'), await buildLlmsTxt(hostname))
+  },
+
   // SEO: Add canonical URL, Schema, and OG Images per page
   transformPageData(pageData) {
     const canonicalUrl = `${hostname}/${pageData.relativePath}`
@@ -53,23 +63,28 @@ export default defineConfig({
       // We assume the user creates og-image.png in the cert folder.
       ogImage = `https://notes.gobinath.com/${certDir.replace('index.md', '')}/og-image.png`.replace('//og', '/og');
 
-      // Add Course Schema for Certification Index pages
-      if (pageData.relativePath.endsWith('index.md')) {
-        const courseSchema = {
+      // Describe each certification's overview page. LearningResource, not Course: these are free notes,
+      // and Course expects class dates and prices. certifications/index.md is only a redirect.
+      if (pageData.relativePath.endsWith('/index.md') && pageData.relativePath !== 'certifications/index.md') {
+        const notesSchema = {
           "@context": "https://schema.org",
-          "@type": "Course",
+          "@type": "LearningResource",
           "name": pageData.title,
           "description": pageData.description,
-          "provider": {
-            "@type": "Organization",
-            "name": "Gobinath's Notes",
-            "sameAs": "https://gobinath.com"
+          "url": canonicalUrl,
+          "learningResourceType": "Study notes",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
+          "author": {
+            "@type": "Person",
+            "name": "Gobinath",
+            "url": "https://gobinath.com"
           }
         };
         pageData.frontmatter.head.push([
           'script',
           { type: 'application/ld+json' },
-          JSON.stringify(courseSchema)
+          JSON.stringify(notesSchema)
         ]);
       }
     }
@@ -104,12 +119,8 @@ export default defineConfig({
     ['script', { type: 'application/ld+json' }, JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "url": "https://notes.gobinath.com/",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://notes.gobinath.com/search?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
+      "name": "Tech Certification Study Notes",
+      "url": "https://notes.gobinath.com/"
     })],
 
     // Fonts: Archivo, Newsreader, JetBrains Mono, self-hosted through Fontsource (imported in theme/index.ts)

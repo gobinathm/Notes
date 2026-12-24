@@ -1,5 +1,5 @@
 ---
-title: "Domain 1 - Vertex AI Architecture"
+title: "GCP-GAIL - Domain 1: Vertex AI Architecture"
 description: "GCP Gen AI Leader Domain 1: Model Garden, Vertex AI Studio, and platform overview"
 head:
   - - meta

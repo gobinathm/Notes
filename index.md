@@ -1,5 +1,6 @@
 ---
-title: Certification Study Notes
+title: "Certification Study Notes: AWS, Azure, GitHub, Google Cloud"
+titleTemplate: false
 description: Study notes from technology certifications I've cleared and ones I'm currently preparing for.
 ---
 

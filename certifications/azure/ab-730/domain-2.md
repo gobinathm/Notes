@@ -1,5 +1,5 @@
 ---
-title: "Domain 2 - Manage Prompts & Conversations"
+title: "AB-730 - Domain 2: Manage Prompts & Conversations"
 description: "AB-730 Domain 2: Prompt engineering and conversation management"
 head:
   - - meta

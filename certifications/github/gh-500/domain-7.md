@@ -1,5 +1,5 @@
 ---
-title: "GH-500 - Domain 7: Configure GitHub Advanced Security tools in GitHub Enterprise"
+title: "GH-500 - Domain 7: Configure GHAS in GitHub Enterprise"
 description: "GH-500 Domain 7: Enterprise policies, Security Overview, and metrics"
 head:
   - - meta

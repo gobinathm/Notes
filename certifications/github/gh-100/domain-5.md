@@ -1,5 +1,5 @@
 ---
-title: "GH-100 - Domain 5: Secure Software Development & Compliance"
+title: "GH-100 - Domain 5: Secure Development & Compliance"
 description: "GH-100 Domain 5: Secret scanning, CodeQL, Dependabot, audit logs, access tokens, EMU, and security policies"
 head:
   - - meta

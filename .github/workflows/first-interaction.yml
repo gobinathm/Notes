@@ -4,15 +4,9 @@ on:
   issues:
     types:
       - opened
-  # Needed so the welcome comment can be posted on PRs from forks. Safe here: this workflow never
-  # checks out or runs the PR's code; it only posts a fixed comment.
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types:
-      - opened
 
 permissions:
   issues: write
-  pull-requests: write
 
 jobs:
   greet:
@@ -32,13 +26,3 @@ jobs:
             - Screenshots, links, or repro steps (if it's a bug) keep the study notes extra sharp.
 
             Appreciate you taking the time to help future learners. 🙌
-          pr-message: |
-            🚀 **First PR vibes!**
-
-            Thank you for your inaugural contribution to notes.gobinath.com. Before a maintainer reviews it, double-check the essentials:
-
-            - `pnpm install` (once) and `pnpm run verify` catch broken links, privacy issues and markdown problems locally.
-            - Reference the relevant certification file(s) in your description so reviewers can follow along.
-            - Add screenshots, diagrams, or context if you touched visual assets in `public/` or `resources/`.
-
-            Can't wait to celebrate this merge with you — welcome aboard! 🎉
