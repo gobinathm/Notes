@@ -15,7 +15,19 @@ const walk = (d, out = []) => {
   }
   return out;
 };
-const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+// Words a visitor can read: everything outside tags, scripts and styles
+const countWords = (html) => {
+  let skip = '';
+  let words = 0;
+  for (const part of html.split('<')) {
+    const end = part.indexOf('>');
+    const tag = part.slice(0, end).split(/\s/)[0].toLowerCase();
+    if (skip) { if (tag !== `/${skip}`) continue; skip = ''; }
+    else if (tag === 'script' || tag === 'style') { skip = tag; continue; }
+    words += part.slice(end + 1).split(/\s+/).filter(Boolean).length;
+  }
+  return words;
+};
 
 if (!existsSync(dist)) { console.error('[smoke] dist missing: run `pnpm docs:build` first'); process.exit(1); }
 const pages = walk(dist).filter((p) => p.endsWith('.html'));
@@ -37,7 +49,7 @@ for (const p of pages) {
   // There is no /search page; search opens in place
   if (html.includes('SearchAction')) problems.push(`${rel}: advertises a search page that does not exist`);
   if (!/<h1[\s>]/.test(html)) problems.push(`${rel}: no <h1>`);
-  if (rel.startsWith('certifications/') && !rel.endsWith('certifications/index.html') && text(html).split(/\s+/).length < 120)
+  if (rel.startsWith('certifications/') && !rel.endsWith('certifications/index.html') && countWords(html) < 120)
     problems.push(`${rel}: under 120 words of readable text`);
   // The author note is the only in-page path to gobinath.com. noreferrer would hide where visits come from.
   if (rel.startsWith('certifications/')) {
