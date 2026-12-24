@@ -1,5 +1,5 @@
 ---
-title: "Domain 1: Plan and Manage an Azure AI Solution"
+title: "AI-102 - Domain 1: Plan and Manage an Azure AI Solution"
 description: "Notes on Microsoft AI Foundry, resource management, security, responsible AI, and monitoring for the AI-102 exam"
 head:
   - - meta

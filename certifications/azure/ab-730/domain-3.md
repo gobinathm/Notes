@@ -1,5 +1,5 @@
 ---
-title: "Domain 3 - Draft & Analyze Content"
+title: "AB-730 - Domain 3: Draft & Analyze Content"
 description: "AB-730 Domain 3: Copilot usage in Word, Excel, PowerPoint, Outlook, and Teams"
 head:
   - - meta

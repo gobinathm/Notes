@@ -1,5 +1,5 @@
 ---
-title: "AIP-C01 - Domain 5: Testing, Validation, and Troubleshooting"
+title: "AIP-C01 - Domain 5: Testing and Troubleshooting"
 description: "AIP-C01 Domain 5 study notes: Model evaluation metrics, human evaluation, CloudWatch monitoring, and troubleshooting GenAI applications on Amazon Bedrock"
 head:
   - - meta

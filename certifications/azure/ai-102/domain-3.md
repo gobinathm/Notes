@@ -1,5 +1,5 @@
 ---
-title: "Domain 3: Implement an Agentic Solution"
+title: "AI-102 - Domain 3: Implement an Agentic Solution"
 description: "Notes on Azure AI Agent Service, Microsoft Agent Framework, and multi-agent orchestration for the AI-102 exam"
 head:
   - - meta

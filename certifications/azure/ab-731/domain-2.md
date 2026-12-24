@@ -1,5 +1,5 @@
 ---
-title: "Domain 2 - Microsoft AI Solutions"
+title: "AB-731 - Domain 2: Microsoft AI Solutions"
 description: "AB-731 Domain 2: Microsoft 365 Copilot, Azure AI Foundry, and other AI solutions"
 head:
   - - meta

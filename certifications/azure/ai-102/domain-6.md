@@ -1,5 +1,5 @@
 ---
-title: "Domain 6: Knowledge Mining and Information Extraction"
+title: "AI-102 - Domain 6: Knowledge Mining & Extraction"
 description: "Notes on Azure AI Search, Document Intelligence, and Content Understanding for the AI-102 exam"
 head:
   - - meta

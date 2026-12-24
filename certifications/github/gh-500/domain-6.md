@@ -1,5 +1,5 @@
 ---
-title: "GH-500 - Domain 6: Describe GitHub Advanced Security best practices"
+title: "GH-500 - Domain 6: GHAS Best Practices"
 description: "GH-500 Domain 6: GHAS rollout strategies, SBOM, and corrective measures"
 head:
   - - meta

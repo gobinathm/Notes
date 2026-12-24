@@ -1,5 +1,5 @@
 ---
-title: "DP-800 - Domain 2: Secure, optimize, and deploy database solutions"
+title: "DP-800 - Domain 2: Secure, Optimize and Deploy Databases"
 description: "DP-800 notes on SQL security, performance tuning, SQL Database Projects, Data API builder, and deployment controls"
 head:
   - - meta

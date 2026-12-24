@@ -1,5 +1,5 @@
 ---
-title: "AI-102 - Designing and Implementing a Microsoft Azure AI Solution"
+title: "AI-102 - Azure AI Engineer Associate"
 description: "Study notes for AI-102 Azure AI Engineer Associate certification exam"
 head:
   - - meta

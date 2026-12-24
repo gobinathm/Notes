@@ -30,13 +30,41 @@ for (const p of pages) {
   if (/<iframe[^>]+src="https?:\/\/(?!([a-z0-9-]+\.)*gobinath\.com)/.test(html)) problems.push(`${rel}: embeds a third-party iframe`);
   // 404 and the certifications/ redirect stub have no article content by design
   if (rel === '404.html' || rel === 'certifications/index.html') continue;
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '').replace(/&(amp|quot|lt|gt|#39);/g, '_');
+  if (!title || title.length > 70) problems.push(`${rel}: title is ${title.length} characters, keep it to 1-70`);
+  // There is no /search page; search opens in place
+  if (html.includes('SearchAction')) problems.push(`${rel}: advertises a search page that does not exist`);
   if (!/<h1[\s>]/.test(html)) problems.push(`${rel}: no <h1>`);
   if (rel.startsWith('certifications/') && !rel.endsWith('certifications/index.html') && text(html).split(/\s+/).length < 120)
     problems.push(`${rel}: under 120 words of readable text`);
+  // The author note is the only in-page path to gobinath.com. noreferrer would hide where visits come from.
+  if (rel.startsWith('certifications/')) {
+    const link = html.match(/<a[^>]*data-umami-event="author-note-to-home"[^>]*>/)?.[0];
+    if (!link) problems.push(`${rel}: author note missing`);
+    else if (/noreferrer/.test(link)) problems.push(`${rel}: author note link hides the referrer`);
+  }
 }
 
-for (const must of ['index.html', 'privacy.html', 'ai-disclaimer.html', 'sitemap.xml'])
+for (const must of ['index.html', 'privacy.html', 'ai-disclaimer.html', 'sitemap.xml', 'llms.txt'])
   if (!existsSync(join(dist, must))) problems.push(`missing ${must}`);
+
+// Both security policies (page meta tag and Cloudflare header) must allow the Spotify players
+const policies = { 'index.html': /http-equiv="Content-Security-Policy" content="([^"]*)"/, _headers: /Content-Security-Policy: (.*)/ };
+for (const [file, find] of Object.entries(policies)) {
+  const frames = readFileSync(join(dist, file), 'utf8').match(find)?.[1].match(/frame-src ([^;]*)/)?.[1].split(' ') ?? [];
+  for (const host of ['https://open.spotify.com', 'https://creators.spotify.com'])
+    if (!frames.includes(host)) problems.push(`${file}: security policy blocks ${host} players`);
+}
+
+// Every page listed for AI tools must exist
+if (existsSync(join(dist, 'llms.txt'))) {
+  const links = [...readFileSync(join(dist, 'llms.txt'), 'utf8').matchAll(/\]\(https:\/\/notes\.gobinath\.com\/([^)]*)\)/g)].map((m) => m[1]);
+  if (links.length < 100) problems.push(`llms.txt: only ${links.length} pages listed`);
+  for (const l of links) {
+    const file = l === '' || l.endsWith('/') ? `${l}index.html` : `${l}.html`;
+    if (!existsSync(join(dist, file))) problems.push(`llms.txt: ${l} does not exist`);
+  }
+}
 
 if (problems.length) {
   console.error('[smoke] FAILED\n' + problems.map((p) => '  - ' + p).join('\n'));

@@ -1,5 +1,5 @@
 ---
-title: "Domain 4 - Operations (GenAIOps)"
+title: "GCP-GAIL - Domain 4: Operations (GenAIOps)"
 description: "GCP Gen AI Leader Domain 4: Evaluation, deployment, and monitoring"
 head:
   - - meta

@@ -1,5 +1,5 @@
 ---
-title: "Domain 2 - Fundamentals of Generative AI"
+title: "AIF-C01 - Domain 2: Fundamentals of Generative AI"
 description: "AIF-C01 Domain 2: GenAI concepts, capabilities, limitations, and AWS services (24%)"
 head:
   - - meta

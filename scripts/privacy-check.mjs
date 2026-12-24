@@ -77,7 +77,7 @@ const ALLOWED_HOSTS = [
   /^gemini-proxy\.gobinathm\.workers\.dev$/, // AI study assistant proxy (worker/)
   /^challenges\.cloudflare\.com$/,          // Turnstile, loaded only for an AI request
   /^cloud\.umami\.is$/,                     // privacy-friendly analytics
-  /^gateway\.umami\.is$/,              // Umami collector (preconnect)
+  /^gateway\.umami\.is$/,                   // Umami collector (preconnect)
   // VitePress keeps a fallback for social-link icons it doesn't bundle. The only icon used
   // (github) is built in, so this URL is never requested; it just appears in the theme bundle.
   /^api\.iconify\.design$/,

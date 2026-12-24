@@ -1,5 +1,5 @@
 ---
-title: "Domain 3 - Implementation & Adoption"
+title: "AB-731 - Domain 3: Implementation & Adoption"
 description: "AB-731 Domain 3: Responsible AI, Governance, and Adoption Strategies"
 head:
   - - meta

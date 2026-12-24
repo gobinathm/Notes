@@ -1,5 +1,5 @@
 ---
-title: "Domain 3 - Model Customization"
+title: "GCP-GAIL - Domain 3: Model Customization"
 description: "GCP Gen AI Leader Domain 3: Prompt design, fine-tuning, and grounding techniques"
 head:
   - - meta

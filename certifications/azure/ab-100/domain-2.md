@@ -1,5 +1,5 @@
 ---
-title: "Domain 2 - Design AI-powered Business Solutions"
+title: "AB-100 - Domain 2: Design AI-powered Business Solutions"
 description: "AB-100 Domain 2: Design agents, Copilot extensibility, Dynamics 365 AI, Copilot Studio, Microsoft 365 agents, MCP, and Foundry solutions"
 date: 2026-05-13
 tags: [microsoft, azure, ab-100, agentic-ai, design, copilot-studio, microsoft-foundry]

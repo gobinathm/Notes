@@ -307,7 +307,7 @@ Self-contained HTML pages. Keep them on-brand and private:
 - Load fonts with `<link rel="stylesheet" href="/fonts/brand/fonts.css">`, never Google Fonts or another font CDN.
 - Copy the `<style id="brand">` block from an existing cheatsheet into `<head>` (after the page's own styles).
   It sets the brand neutrals, yellow accent and fonts; keep domain/right/wrong colours as they are.
-- Nothing else may load from another host. `pnpm privacy` checks this.
+- Nothing else may load from another host. `npm run privacy` checks this.
 
 ### ImageModal Component
 
