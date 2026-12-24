@@ -16,7 +16,6 @@
 
 const PROD_ORIGINS = [
   'https://notes.gobinath.com',
-  'https://gobinathmallaiyan.github.io',
 ];
 
 const DEV_ORIGINS = [
@@ -324,7 +323,7 @@ export default {
       : PROD_ORIGINS;
 
     const origin = request.headers.get('Origin') || '';
-    const allowedOrigin = ALLOWED_ORIGINS.find((o) => origin.startsWith(o)) || ALLOWED_ORIGINS[0];
+    const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
 
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
@@ -336,8 +335,8 @@ export default {
       return jsonResponse({ error: 'Method not allowed' }, 405, allowedOrigin);
     }
 
-    // Validate origin
-    if (!ALLOWED_ORIGINS.some((o) => origin.startsWith(o))) {
+    // Validate origin. Exact match: a prefix match would also accept https://notes.gobinath.com.evil.example
+    if (!ALLOWED_ORIGINS.includes(origin)) {
       return jsonResponse({ error: 'Forbidden' }, 403, allowedOrigin);
     }
 

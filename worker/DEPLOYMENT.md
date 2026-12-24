@@ -80,7 +80,6 @@ Defined in `src/index.js`:
 ```javascript
 const PROD_ORIGINS = [
   'https://notes.gobinath.com',
-  'https://gobinathmallaiyan.github.io',
 ];
 ```
 
