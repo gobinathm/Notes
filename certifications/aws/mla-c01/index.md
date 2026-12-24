@@ -1,5 +1,5 @@
 ---
-title: "MLA-C01 - AWS Certified Machine Learning Engineer - Associate"
+title: "MLA-C01 - AWS Machine Learning Engineer Associate"
 description: "Study notes for MLA-C01 AWS Certified Machine Learning Engineer Associate exam"
 head:
   - - meta

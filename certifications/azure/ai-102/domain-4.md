@@ -1,5 +1,5 @@
 ---
-title: "Domain 4: Implement Computer Vision Solutions"
+title: "AI-102 - Domain 4: Implement Computer Vision Solutions"
 description: "Notes on Azure AI Vision, Custom Vision, Video Indexer, Spatial Analysis, and Face API for the AI-102 exam"
 head:
   - - meta

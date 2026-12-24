@@ -1,5 +1,5 @@
 ---
-title: "Domain 2 - Data Implementation & RAG"
+title: "GCP-GAIL - Domain 2: Data Implementation & RAG"
 description: "GCP Gen AI Leader Domain 2: Embeddings, Vector Search, and RAG implementation"
 head:
   - - meta

@@ -1,5 +1,5 @@
 ---
-title: "Domain 1 - Plan AI-powered Business Solutions"
+title: "AB-100 - Domain 1: Plan AI-powered Business Solutions"
 description: "AB-100 Domain 1: Plan AI-powered business solutions, analyze requirements, design AI strategy, and evaluate ROI"
 date: 2026-05-13
 tags: [microsoft, azure, ab-100, agentic-ai, planning, ai-strategy]

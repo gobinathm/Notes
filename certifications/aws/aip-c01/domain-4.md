@@ -1,5 +1,5 @@
 ---
-title: "AIP-C01 - Domain 4: Operational Efficiency and Optimization"
+title: "AIP-C01 - Domain 4: Efficiency and Optimization"
 description: "AIP-C01 Domain 4 study notes: Provisioned Throughput, token efficiency, cost optimization, and batch inference on Amazon Bedrock"
 head:
   - - meta

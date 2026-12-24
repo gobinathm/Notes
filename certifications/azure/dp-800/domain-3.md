@@ -1,5 +1,5 @@
 ---
-title: "DP-800 - Domain 3: Implement AI capabilities in database solutions"
+title: "DP-800 - Domain 3: AI in Database Solutions"
 description: "DP-800 notes on external models, embeddings, vector search, hybrid retrieval, and RAG in SQL solutions"
 head:
   - - meta

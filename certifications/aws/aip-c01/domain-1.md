@@ -1,5 +1,5 @@
 ---
-title: "AIP-C01 - Domain 1: FM Integration, Data Management, and Compliance"
+title: "AIP-C01 - Domain 1: FM Integration, Data and Compliance"
 description: "AIP-C01 Domain 1 study notes: Foundation Model selection, prompt engineering, RAG pipelines, vector stores, and compliance on Amazon Bedrock"
 head:
   - - meta

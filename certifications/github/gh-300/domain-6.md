@@ -1,5 +1,5 @@
 ---
-title: "GH-300 - Domain 6: Privacy, Content Exclusions & Safeguards"
+title: "GH-300 - Domain 6: Privacy, Exclusions & Safeguards"
 description: "GH-300 Domain 6: Configuring privacy, content exclusions, duplication detection, and security warnings"
 head:
   - - meta

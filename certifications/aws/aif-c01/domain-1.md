@@ -1,5 +1,5 @@
 ---
-title: "Domain 1 - Fundamentals of AI and ML"
+title: "AIF-C01 - Domain 1: Fundamentals of AI and ML"
 description: "AIF-C01 Domain 1: AI/ML hierarchy, learning types, metrics, and ML lifecycle (20%)"
 head:
   - - meta

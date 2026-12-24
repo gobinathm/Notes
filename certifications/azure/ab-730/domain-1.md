@@ -1,5 +1,5 @@
 ---
-title: "Domain 1 - GenAI Fundamentals"
+title: "AB-730 - Domain 1: GenAI Fundamentals"
 description: "AB-730 Domain 1: How LLMs work, Responsible AI, and Risks"
 head:
   - - meta

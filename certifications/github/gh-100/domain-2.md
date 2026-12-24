@@ -1,5 +1,5 @@
 ---
-title: "GH-100 - Domain 2: Manage User Identities & Authentication"
+title: "GH-100 - Domain 2: User Identities & Authentication"
 description: "GH-100 Domain 2: SAML SSO, SCIM, 2FA, Team Sync, and identity providers"
 head:
   - - meta

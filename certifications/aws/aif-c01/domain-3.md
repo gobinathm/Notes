@@ -1,5 +1,5 @@
 ---
-title: "Domain 3 - Applications of Foundation Models"
+title: "AIF-C01 - Domain 3: Applications of Foundation Models"
 description: "AIF-C01 Domain 3: Model selection, prompt engineering, RAG, and cost optimization (28%)"
 head:
   - - meta

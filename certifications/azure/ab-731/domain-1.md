@@ -1,5 +1,5 @@
 ---
-title: "Domain 1 - Business Value of AI"
+title: "AB-731 - Domain 1: Business Value of AI"
 description: "AB-731 Domain 1: Generative AI concepts, business value, AND ROI thinking"
 head:
   - - meta
