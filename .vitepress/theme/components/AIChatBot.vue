@@ -3,6 +3,8 @@ import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { useRoute } from 'vitepress'
 import FlashcardDeck from './FlashcardDeck.vue'
 import AITag from './AITag.vue'
+import TurnstileChallenge from './TurnstileChallenge.vue'
+const challenge = ref(null)
 
 const WORKER_URL = 'https://gemini-proxy.gobinathm.workers.dev'
 
@@ -132,11 +134,13 @@ async function sendQuestion(q) {
   await scrollToBottom()
 
   try {
+    const turnstileToken = await challenge.value.getToken()
     const res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         mode: 'qa',
+        turnstileToken,
         pageContent: extractPageContent(),
         question: userQuestion,
       }),
@@ -147,8 +151,8 @@ async function sendQuestion(q) {
     } else {
       messages.value.push({ role: 'assistant', text: parseMarkdown(data.answer) })
     }
-  } catch {
-    messages.value.push({ role: 'assistant', text: 'Failed to reach the AI service. Please try again.' })
+  } catch (error) {
+    messages.value.push({ role: 'assistant', text: escapeHtml(error.message || 'Failed to reach the AI service. Please try again.') })
   } finally {
     loading.value = false
     await scrollToBottom()
@@ -166,11 +170,13 @@ async function generateFlashcards() {
   flashcards.value = []
 
   try {
+    const turnstileToken = await challenge.value.getToken()
     const res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         mode: 'flashcard',
+        turnstileToken,
         pageContent: extractPageContent(),
       }),
     })
@@ -183,8 +189,8 @@ async function generateFlashcards() {
         answer: parseMarkdown(c.answer),
       }))
     }
-  } catch {
-    flashcards.value = [{ question: 'Error', answer: 'Failed to reach the AI service.' }]
+  } catch (error) {
+    flashcards.value = [{ question: 'Error', answer: escapeHtml(error.message || 'Failed to reach the AI service.') }]
   } finally {
     loading.value = false
   }
@@ -342,6 +348,8 @@ const exampleQuestions = [
             </div>
           </template>
         </div>
+
+        <TurnstileChallenge ref="challenge" />
 
         <!-- Input area (Q&A only) -->
         <div v-if="mode === 'qa'" class="chatbot-input">

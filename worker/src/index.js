@@ -1,3 +1,5 @@
+export { AIBudget } from './budget.js';
+
 /**
  * Gemini API Proxy Worker
  * Routes requests from notes.gobinath.com to Gemini 2.5 Flash-Lite.
@@ -29,6 +31,8 @@ const GEMINI_URL =
 
 const RATE_LIMIT_PER_MIN = 10;
 const RATE_LIMIT_PER_DAY = 100;
+const MAX_REQUEST_BYTES = 256 * 1024; // Includes JSON escaping and metadata
+const MAX_TRACKED_IPS = 10_000;
 const MAX_CONTENT_LENGTH = 50 * 1024; // 50KB
 const MAX_QUESTION_LENGTH = 500;
 const MAX_SUSPICIOUS_ATTEMPTS = 3;
@@ -36,6 +40,45 @@ const MAX_SUSPICIOUS_ATTEMPTS = 3;
 // In-memory rate limiting (resets on cold start)
 const rateLimits = new Map();
 const suspiciousActivity = new Map();
+
+function pruneTracking(now) {
+  for (const [key, entry] of rateLimits) {
+    if (now - entry.dayStart > 86_400_000) rateLimits.delete(key);
+  }
+  for (const [key, entry] of suspiciousActivity) {
+    if (now - entry.timestamp > 3_600_000) suspiciousActivity.delete(key);
+  }
+}
+
+async function readBody(request) {
+  // Bound actual bytes, including requests without a truthful Content-Length.
+  const reader = request.body?.getReader();
+  if (!reader) return { error: 'JSON body required', status: 400 };
+  const chunks = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_REQUEST_BYTES) {
+        await reader.cancel();
+        return { error: 'Request body too large', status: 413 };
+      }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    const body = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('Invalid shape');
+    return { body };
+  } catch {
+    return { error: 'Invalid JSON object', status: 400 };
+  } finally {
+    reader.releaseLock();
+  }
+}
 
 /**
  * Detects potential prompt injection attempts
@@ -81,10 +124,10 @@ function trackSuspiciousActivity(ip, reason) {
   }
 
   entry.count += 1;
-  entry.reasons.push({ reason, timestamp: now });
+  entry.reasons = [{ reason, timestamp: now }];
   entry.timestamp = now;
 
-  suspiciousActivity.set(key, entry);
+  if (suspiciousActivity.has(key) || suspiciousActivity.size < MAX_TRACKED_IPS) suspiciousActivity.set(key, entry);
 
   if (entry.count >= MAX_SUSPICIOUS_ATTEMPTS) {
     return {
@@ -170,6 +213,7 @@ function checkRateLimit(ip) {
   let entry = rateLimits.get(key);
 
   if (!entry) {
+    if (rateLimits.size >= MAX_TRACKED_IPS) return false;
     entry = { minuteCount: 0, minuteStart: now, dayCount: 0, dayStart: now };
     rateLimits.set(key, entry);
   }
@@ -197,7 +241,8 @@ function checkRateLimit(ip) {
 
 function corsHeaders(origin) {
   return {
-    'Access-Control-Allow-Origin': origin,
+    ...(origin ? { 'Access-Control-Allow-Origin': origin } : {}),
+    'Vary': 'Origin',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
@@ -324,7 +369,10 @@ export default {
       : PROD_ORIGINS;
 
     const origin = request.headers.get('Origin') || '';
-    const allowedOrigin = ALLOWED_ORIGINS.find((o) => origin.startsWith(o)) || ALLOWED_ORIGINS[0];
+    const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : '';
+
+    // Match complete origins; lookalike hosts must never reach the paid upstream.
+    if (!allowedOrigin) return jsonResponse({ error: 'Forbidden' }, 403, '');
 
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
@@ -336,10 +384,7 @@ export default {
       return jsonResponse({ error: 'Method not allowed' }, 405, allowedOrigin);
     }
 
-    // Validate origin
-    if (!ALLOWED_ORIGINS.some((o) => origin.startsWith(o))) {
-      return jsonResponse({ error: 'Forbidden' }, 403, allowedOrigin);
-    }
+    pruneTracking(Date.now());
 
     // Rate limit
     const clientIP = request.headers.get('CF-Connecting-IP');
@@ -347,13 +392,13 @@ export default {
       return jsonResponse({ error: 'Rate limit exceeded. Try again later.' }, 429, allowedOrigin);
     }
 
-    // Parse and validate input
-    let body;
-    try {
-      body = await request.json();
-    } catch {
-      return jsonResponse({ error: 'Invalid JSON' }, 400, allowedOrigin);
+    // Reject invalid content types and oversized streams before field validation.
+    if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+      return jsonResponse({ error: 'Content-Type must be application/json' }, 415, allowedOrigin);
     }
+    const parsed = await readBody(request);
+    if (parsed.error) return jsonResponse({ error: parsed.error }, parsed.status, allowedOrigin);
+    const body = parsed.body;
 
     const { pageContent, question, mode } = body;
 
@@ -361,7 +406,7 @@ export default {
       return jsonResponse({ error: 'Invalid mode. Use "qa" or "flashcard".' }, 400, allowedOrigin);
     }
 
-    if (!pageContent || typeof pageContent !== 'string' || pageContent.length > MAX_CONTENT_LENGTH) {
+    if (!pageContent || typeof pageContent !== 'string' || new TextEncoder().encode(pageContent).byteLength > MAX_CONTENT_LENGTH) {
       return jsonResponse(
         { error: `pageContent is required and must be under ${MAX_CONTENT_LENGTH / 1024}KB.` },
         400,
@@ -401,6 +446,36 @@ export default {
       }
     }
 
+    // A browser origin is not authentication: redeem a fresh challenge server-side.
+    if (!env.TURNSTILE_SECRET_KEY || !env.AI_BUDGET || !env.GEMINI_API_KEY) {
+      return jsonResponse({ error: 'AI assistant is temporarily unavailable.' }, 503, allowedOrigin);
+    }
+    if (typeof body.turnstileToken !== 'string' || !body.turnstileToken || body.turnstileToken.length > 2048) {
+      return jsonResponse({ error: 'Please complete the verification and try again.' }, 400, allowedOrigin);
+    }
+    try {
+      const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: body.turnstileToken, remoteip: clientIP }),
+        signal: AbortSignal.timeout(10_000),
+      });
+      const result = verification.ok ? await verification.json() : null;
+      if (!result?.success || result.action !== 'study-assistant' || result.hostname !== new URL(origin).hostname) {
+        return jsonResponse({ error: 'Verification failed. Please try again.' }, 403, allowedOrigin);
+      }
+      // The single object enforces a global cap even after cold starts or across regions.
+      const budget = env.AI_BUDGET.get(env.AI_BUDGET.idFromName('study-assistant'));
+      const reservation = await budget.fetch('https://budget.internal/reserve', { method: 'POST' });
+      if (reservation.status === 429) {
+        return jsonResponse({ error: 'The daily AI allowance has been used. Please try tomorrow.' }, 429, allowedOrigin);
+      }
+      if (reservation.status !== 204) throw new Error('Budget unavailable');
+    } catch {
+      // Fail closed: verification/budget outages must never create unbounded AI requests.
+      return jsonResponse({ error: 'AI verification is temporarily unavailable.' }, 503, allowedOrigin);
+    }
+
     // Build Gemini request
     const geminiBody =
       mode === 'qa' ? buildQAPrompt(pageContent, question) : buildFlashcardPrompt(pageContent);
@@ -410,11 +485,11 @@ export default {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(geminiBody),
+        signal: AbortSignal.timeout(30_000),
       });
 
       if (!geminiResponse.ok) {
-        const errorText = await geminiResponse.text();
-        console.error('Gemini API error:', geminiResponse.status, errorText);
+        console.error('Gemini API error:', geminiResponse.status);
         return jsonResponse({ error: 'AI service temporarily unavailable.' }, 502, allowedOrigin);
       }
 
@@ -462,7 +537,7 @@ export default {
         );
       }
     } catch (err) {
-      console.error('Worker error:', err);
+      console.error('Worker request failed');
       return jsonResponse({ error: 'Internal server error.' }, 500, allowedOrigin);
     }
   },

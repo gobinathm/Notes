@@ -27,12 +27,6 @@ jobs:
           persist-credentials: false
           fetch-depth: 0 # Required for lastUpdated feature
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          version: 10.24.0
-          run_install: false
-
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -40,11 +34,21 @@ jobs:
           # No dependency cache in a publishing workflow (cache poisoning); install fresh each deploy
           package-manager-cache: false
 
+      - name: Setup npm
+        run: npm install --global npm@11.20.0 --ignore-scripts
+
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
+
+      - name: Check Turnstile configuration
+        env:
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        run: test -n "$TURNSTILE_SITE_KEY"
 
       - name: Build
-        run: pnpm docs:build
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+        run: npm run docs:build
 
       # Cloudflare Pages refuses files over 25 MiB. No page links to these; episodes play from Spotify.
       - name: Leave out the audio files

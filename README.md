@@ -45,7 +45,7 @@ This repo uses GitHub Actions for site deployment, worker deployment, code scann
 
 ### Maintainer Notes
 
-- Run `pnpm run verify` locally before pushing site/content changes (build + privacy check + no-JS smoke test, same as CI).
+- Run `npm run verify` locally before pushing site/content changes (build + privacy check + no-JS smoke test, same as CI).
 - The privacy check reads private terms from the `PRIVACY_TERMS` repo secret in CI, or a local `.privacy-terms` file (gitignored). `scripts/privacy-check.mjs` is copied from gobinath.com; keep them in sync.
 - The worker workflow requires:
   - `CLOUDFLARE_API_TOKEN`

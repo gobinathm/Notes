@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // No-JS smoke test (gobinath.com docs/DESIGN.md §8). VitePress pre-renders every page to HTML, so if
 // the built files contain the content, visitors without JavaScript can read it.
-// Run after `pnpm docs:build`: pnpm smoke
+// Run after `npm run docs:build`: npm run smoke
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,7 @@ const walk = (d, out = []) => {
 };
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
 
-if (!existsSync(dist)) { console.error('[smoke] dist missing: run `pnpm docs:build` first'); process.exit(1); }
+if (!existsSync(dist)) { console.error('[smoke] dist missing: run `npm run docs:build` first'); process.exit(1); }
 const pages = walk(dist).filter((p) => p.endsWith('.html'));
 if (pages.length < 20) problems.push(`only ${pages.length} pages built`);
 
@@ -47,6 +47,14 @@ for (const p of pages) {
 
 for (const must of ['index.html', 'privacy.html', 'ai-disclaimer.html', 'sitemap.xml', 'llms.txt'])
   if (!existsSync(join(dist, must))) problems.push(`missing ${must}`);
+
+// Both security policies (page meta tag and Cloudflare header) must allow the Spotify players
+const policies = { 'index.html': /http-equiv="Content-Security-Policy" content="([^"]*)"/, _headers: /Content-Security-Policy: (.*)/ };
+for (const [file, find] of Object.entries(policies)) {
+  const frames = readFileSync(join(dist, file), 'utf8').match(find)?.[1].match(/frame-src ([^;]*)/)?.[1].split(' ') ?? [];
+  for (const host of ['https://open.spotify.com', 'https://creators.spotify.com'])
+    if (!frames.includes(host)) problems.push(`${file}: security policy blocks ${host} players`);
+}
 
 // Every page listed for AI tools must exist
 if (existsSync(join(dist, 'llms.txt'))) {

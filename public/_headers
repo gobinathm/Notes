@@ -5,7 +5,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; connect-src 'self' https://gemini-proxy.gobinathm.workers.dev https://gateway.umami.is https://cloud.umami.is; img-src 'self' data: https:; font-src 'self' data:; frame-src https://open.spotify.com https://creators.spotify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://gemini-proxy.gobinathm.workers.dev https://gateway.umami.is https://cloud.umami.is https://challenges.cloudflare.com; img-src 'self' data: https:; font-src 'self' data:; media-src 'self' blob:; object-src 'none'; frame-src https://challenges.cloudflare.com https://open.spotify.com https://creators.spotify.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
 
 # Keep the *.pages.dev copy out of search results
 https://:project.pages.dev/*
