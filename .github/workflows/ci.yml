@@ -1,7 +1,7 @@
 name: CI
 
 # Quality gates from gobinath.com docs/DESIGN.md §8: build, privacy check, no-JS smoke test.
-# Deployment stays in deploy.yml / deploy-worker.yml; this workflow only checks.
+# Deployment stays in deploy-cloudflare.yml / deploy-worker.yml; this workflow only checks.
 
 on:
   pull_request:

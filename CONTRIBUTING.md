@@ -85,7 +85,7 @@ The worker uses environment-gated CORS. In production (`ENVIRONMENT=production`,
 
 ```
 Notes/
-├── .github/workflows/deploy.yml    # GitHub Actions deployment
+├── .github/workflows/deploy-cloudflare.yml  # Site deployment
 ├── .vitepress/
 │   ├── config.mts                  # VitePress configuration (nav, sidebar)
 │   └── theme/
@@ -282,7 +282,9 @@ Use flashcards in domain pages for key terms and quick-fire revision:
 
 ### AIAudioPlayer Component
 
-Add to `index.md` for NotebookLM audio refreshers:
+Add to `index.md` for NotebookLM audio refreshers. Files in `public/audio/` are **not published**: Cloudflare Pages
+refuses files over 25 MiB, so the deploy leaves that folder out. Publish the episode on Spotify and use
+`SpotifyEpisode` below instead.
 
 ```vue
 <AIAudioPlayer ai-label="AI Audio Synthesis • NotebookLM" download-url="/audio/certifications/[cert-code]/exam-tactics.m4a">
@@ -355,7 +357,7 @@ See [Privacy Policy](https://notes.gobinath.com/privacy) for details.
 
 ## Deployment
 
-- **Site**: Every push to `main` triggers automatic deployment to GitHub Pages via GitHub Actions. The site is available at [notes.gobinath.com](https://notes.gobinath.com).
+- **Site**: Every push to `main` triggers automatic deployment to Cloudflare Pages via GitHub Actions, live within minutes and without an approval step. The site is available at [notes.gobinath.com](https://notes.gobinath.com).
 - **Worker**: Changes to `worker/` trigger a separate GitHub Actions workflow that deploys the Cloudflare Worker via `wrangler-action`.
 
 ---
@@ -367,4 +369,4 @@ See [Privacy Policy](https://notes.gobinath.com/privacy) for details.
 - [Google Gemini](https://ai.google.dev/) — AI study assistant
 - [Cloudflare Workers](https://workers.cloudflare.com/) — API proxy
 - [Umami](https://umami.is/) — Privacy-first analytics
-- [GitHub Pages](https://pages.github.com/) — Hosting
+- [Cloudflare Pages](https://pages.cloudflare.com/) — Hosting

@@ -1,7 +1,6 @@
 name: Deploy site to Cloudflare Pages
 
-# Cloudflare Pages applies public/_headers (HSTS, CSP); GitHub Pages can't. Runs next to deploy.yml until
-# notes.gobinath.com points here, then deploy.yml can go.
+# Publishes notes.gobinath.com. Cloudflare Pages applies public/_headers (HSTS, CSP).
 
 on:
   push:
