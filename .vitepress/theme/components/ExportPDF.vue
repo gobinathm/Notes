@@ -156,7 +156,7 @@ const exportToPDF = async () => {
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   background-color: var(--vp-c-brand-1);
-  color: white;
+  color: var(--vp-c-bg);
   border: none;
   border-radius: 8px;
   cursor: pointer;

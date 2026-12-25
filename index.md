@@ -70,16 +70,6 @@ These started as plain markdown files.
   <h3><a href="./certifications/aws/aip-c01/">AIP-C01: GenAI Developer Professional</a></h3>
   <p>Design and build enterprise-scale generative AI applications using AWS services, foundation models, and responsible AI practices.</p>
   <div class="cert-prereqs">AWS experience, Python/API familiarity, ML fundamentals, AI/ML application architecture</div>
-  <div class="cert-dates">
-    <div class="cert-date-item study-by">
-      <span class="date-label">Study by</span>
-      <span class="date-val">Apr 2026</span>
-    </div>
-    <div class="cert-date-item exam-target">
-      <span class="date-label">Exam</span>
-      <span class="date-val">Apr 2026</span>
-    </div>
-  </div>
 </div>
 
 <div class="cert-card studying">
@@ -88,16 +78,6 @@ These started as plain markdown files.
   <h3><a href="./certifications/azure/ai-102/">AI-102: Azure AI Engineer Associate</a></h3>
   <p>Design, implement, and monitor AI solutions using Azure AI services, Azure OpenAI, and responsible AI principles.</p>
   <div class="cert-prereqs">Azure fundamentals, Python/C# experience, AI/ML concepts</div>
-  <div class="cert-dates">
-    <div class="cert-date-item study-by">
-      <span class="date-label">Study by</span>
-      <span class="date-val">Mar 2026</span>
-    </div>
-    <div class="cert-date-item exam-target">
-      <span class="date-label">Exam</span>
-      <span class="date-val">Apr 2026</span>
-    </div>
-  </div>
 </div>
 
 <div class="cert-card studying">
@@ -106,16 +86,6 @@ These started as plain markdown files.
   <h3><a href="./certifications/azure/ai-900/">AI-900: Azure AI Fundamentals</a></h3>
   <p>Foundational AI, machine learning, computer vision, NLP, and generative AI concepts using Microsoft Azure AI services.</p>
   <div class="cert-prereqs">Basic cloud concepts, client-server applications, AI workload awareness</div>
-  <div class="cert-dates">
-    <div class="cert-date-item study-by">
-      <span class="date-label">Study by</span>
-      <span class="date-val">May 2026</span>
-    </div>
-    <div class="cert-date-item exam-target">
-      <span class="date-label">Exam</span>
-      <span class="date-val">Jun 2026</span>
-    </div>
-  </div>
 </div>
 
 <div class="cert-card studying">
@@ -124,16 +94,6 @@ These started as plain markdown files.
   <h3><a href="./certifications/aws/mla-c01/">MLA-C01: ML Engineer Associate</a></h3>
   <p>Build, deploy, and maintain ML solutions using Amazon SageMaker and AWS ML services at production scale.</p>
   <div class="cert-prereqs">1 year AWS experience, SageMaker hands-on, ML fundamentals</div>
-  <div class="cert-dates">
-    <div class="cert-date-item study-by">
-      <span class="date-label">Study by</span>
-      <span class="date-val">Apr 2026</span>
-    </div>
-    <div class="cert-date-item exam-target">
-      <span class="date-label">Exam</span>
-      <span class="date-val">May 2026</span>
-    </div>
-  </div>
 </div>
 
 <div class="cert-card studying">
@@ -142,16 +102,6 @@ These started as plain markdown files.
   <h3><a href="./certifications/google-cloud/gen-ai-leader/">GCP-GAIL: Generative AI Leader</a></h3>
   <p>Lead generative AI strategy and implementation across organizations using Google Cloud's Vertex AI platform and Gemini models.</p>
   <div class="cert-prereqs">Cloud computing basics, Python/API familiarity, ML lifecycle understanding</div>
-  <div class="cert-dates">
-    <div class="cert-date-item study-by">
-      <span class="date-label">Study by</span>
-      <span class="date-val">Mar 2026</span>
-    </div>
-    <div class="cert-date-item exam-target">
-      <span class="date-label">Exam</span>
-      <span class="date-val">Jun 2026</span>
-    </div>
-  </div>
 </div>
 
 <div class="cert-card studying">
@@ -181,21 +131,6 @@ These started as plain markdown files.
 <div class="radar-groups">
 
   <div class="radar-group">
-    <div class="radar-group-label">Q2 2026</div>
-    <div class="radar-group-items">
-      <div class="radar-item"><span class="provider-tag azure">Azure</span><span class="radar-item-name">DP-700: Fabric Data Engineer Associate</span></div>
-    </div>
-  </div>
-
-  <div class="radar-group">
-    <div class="radar-group-label">Q3 2026</div>
-    <div class="radar-group-items">
-      <div class="radar-item"><span class="provider-tag azure">Azure</span><span class="radar-item-name">AI-300: MLOps Engineer Associate</span></div>
-      <div class="radar-item"><span class="provider-tag python">Python</span><span class="radar-item-name">PCEP: Entry-Level Python Programmer</span></div>
-    </div>
-  </div>
-
-  <div class="radar-group">
     <div class="radar-group-label">Q4 2026</div>
     <div class="radar-group-items">
       <div class="radar-item"><span class="provider-tag aws">AWS</span><span class="radar-item-name">SAA-C03: Solutions Architect</span></div>
@@ -208,6 +143,15 @@ These started as plain markdown files.
     <div class="radar-group-label">Q1 2027</div>
     <div class="radar-group-items">
       <div class="radar-item"><span class="provider-tag azure">Azure</span><span class="radar-item-name">AB-900: M365 Copilot and Agent Administration Fundamentals</span></div>
+    </div>
+  </div>
+
+  <div class="radar-group">
+    <div class="radar-group-label">No date yet</div>
+    <div class="radar-group-items">
+      <div class="radar-item"><span class="provider-tag azure">Azure</span><span class="radar-item-name">DP-700: Fabric Data Engineer Associate</span></div>
+      <div class="radar-item"><span class="provider-tag azure">Azure</span><span class="radar-item-name">AI-300: MLOps Engineer Associate</span></div>
+      <div class="radar-item"><span class="provider-tag python">Python</span><span class="radar-item-name">PCEP: Entry-Level Python Programmer</span></div>
     </div>
   </div>
 

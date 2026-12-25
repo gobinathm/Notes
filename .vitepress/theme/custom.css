@@ -28,6 +28,7 @@
   --gobi-bg-alt: #efeee7;
   --gobi-fg: #121211;
   --gobi-mut: #5e5d55;
+  --gobi-faint: #65645b; /* Small labels: at least 4.5:1 on every light background */
   --gobi-rule: rgba(0, 0, 0, 0.12);
   --gobi-field: rgba(0, 0, 0, 0.035);
 
@@ -37,6 +38,7 @@
   --vp-c-bg-soft: var(--gobi-bg-alt);
   --vp-c-text-1: var(--gobi-fg);
   --vp-c-text-2: var(--gobi-mut);
+  --vp-c-text-3: var(--gobi-faint);
   --vp-c-divider: var(--gobi-rule);
   --vp-c-gutter: var(--gobi-rule);
 
@@ -69,6 +71,7 @@
   --gobi-bg-alt: #121211;
   --gobi-fg: #f2f1ea;
   --gobi-mut: #a3a297;
+  --gobi-faint: #8c8b80;
   --gobi-rule: rgba(255, 255, 255, 0.14);
   --gobi-field: rgba(255, 255, 255, 0.05);
 
@@ -487,21 +490,19 @@ html:not(.dark) .cert-card.completed {
   border-radius: 4px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  color: var(--vp-c-text-1); /* The tint shows the provider; coloured text was too faint */
 }
 
 .provider-tag.aws {
   background: rgba(255, 153, 0, 0.15);
-  color: #FF9900;
 }
 
 .provider-tag.azure {
   background: rgba(0, 120, 212, 0.15);
-  color: #0078D4;
 }
 
 .provider-tag.gcp {
   background: rgba(66, 133, 244, 0.15);
-  color: #4285F4;
 }
 
 .provider-tag.github {
@@ -516,12 +517,10 @@ html:not(.dark) .provider-tag.github {
 
 .provider-tag.python {
   background: rgba(55, 118, 171, 0.15);
-  color: #3776AB;
 }
 
 .provider-tag.pmi {
   background: rgba(0, 102, 179, 0.15);
-  color: #0066B3;
 }
 
 .ecosystem-tag,
@@ -620,11 +619,10 @@ html:not(.dark) .tier-chip.github {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transform: rotate(45deg);
-  color: #fff;
+  color: var(--gobi-ink);
   pointer-events: none;
   z-index: 1;
   line-height: 1;
-  opacity: 0.65;
 }
 
 .cert-ribbon.beginner {
@@ -1396,4 +1394,16 @@ html:not(.dark) .styled-details {
 }
 .cert-stat-num {
   font-family: var(--gobi-display);
+}
+
+/* Code colours that were too faint on our backgrounds: comments, and green on light */
+.vp-code span[style*='--shiki-dark:#6A737D'] {
+  --shiki-light: #5a626b !important;
+  --shiki-dark: #8b949e !important;
+}
+.vp-code span[style*='--shiki-light:#22863A'] {
+  --shiki-light: #1d7131 !important;
+}
+html:not(.dark) .vp-doc .custom-block.danger code {
+  color: #a11f24;
 }

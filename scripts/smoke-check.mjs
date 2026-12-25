@@ -51,11 +51,16 @@ for (const p of pages) {
   if (!/<h1[\s>]/.test(html)) problems.push(`${rel}: no <h1>`);
   if (rel.startsWith('certifications/') && !rel.endsWith('certifications/index.html') && countWords(html) < 120)
     problems.push(`${rel}: under 120 words of readable text`);
-  // The author note is the only in-page path to gobinath.com. noreferrer would hide where visits come from.
+  // Shared links show this image, so it has to exist
+  const image = html.match(/<meta property="og:image" content="https:\/\/notes\.gobinath\.com\/([^"]+)"/)?.[1];
+  if (!image || !existsSync(join(dist, image))) problems.push(`${rel}: share image ${image ?? 'tag'} is missing`);
+  // The author line and note are the in-page paths to gobinath.com. noreferrer would hide where visits come from.
   if (rel.startsWith('certifications/')) {
-    const link = html.match(/<a[^>]*data-umami-event="author-note-to-home"[^>]*>/)?.[0];
-    if (!link) problems.push(`${rel}: author note missing`);
-    else if (/noreferrer/.test(link)) problems.push(`${rel}: author note link hides the referrer`);
+    for (const part of ['line', 'note']) {
+      const links = html.match(new RegExp(`<a[^>]*data-umami-event="author-${part}-to-home"[^>]*>`, 'g')) ?? [];
+      if (links.length !== 1) problems.push(`${rel}: author ${part} appears ${links.length} times, expected once`);
+      else if (/noreferrer/.test(links[0])) problems.push(`${rel}: author ${part} link hides the referrer`);
+    }
   }
 }
 

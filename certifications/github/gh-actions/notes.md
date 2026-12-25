@@ -3,9 +3,9 @@ title: "GH-200 - Study Notes"
 description: "Detailed study notes for GH-200 GitHub Actions certification"
 ---
 
-<div v-pre>
-
 # GH-200: Study Notes
+
+<div v-pre>
 
 Detailed notes, examples, and key concepts for GH-200 GitHub Actions certification.
 
