@@ -12,6 +12,7 @@ import ShareButtons from './components/ShareButtons.vue'
 import ExportPDF from './components/ExportPDF.vue'
 import CustomLayout from './components/CustomLayout.vue'
 import ImageModal from './components/ImageModal.vue'
+import AuthorLine from './components/AuthorLine.vue'
 import AIAudioPlayer from './components/AIAudioPlayer.vue'
 import AITag from './components/AITag.vue'
 import Flashcard from './components/Flashcard.vue'
@@ -32,6 +33,7 @@ export default {
   },
   enhanceApp({ app }: { app: any }) {
     app.component('ProgressTracker', ProgressTracker)
+    app.component('AuthorLine', AuthorLine)
     app.component('ShareButtons', ShareButtons)
     app.component('ExportPDF', ExportPDF)
     app.component('Flashcard', Flashcard)

@@ -59,15 +59,7 @@ export default defineConfig({
       { rel: 'canonical', href: canonicalUrl }
     ])
 
-    // Dynamic OG Image Logic
-    let ogImage = 'https://notes.gobinath.com/og-image.png'; // Default
-
     if (pageData.relativePath.includes('certifications/')) {
-      const certDir = pageData.relativePath.split('/').slice(0, -1).join('/');
-      // Construct specific OG image URL
-      // We assume the user creates og-image.png in the cert folder.
-      ogImage = `https://notes.gobinath.com/${certDir.replace('index.md', '')}/og-image.png`.replace('//og', '/og');
-
       // Describe each certification's overview page. LearningResource, not Course: these are free notes,
       // and Course expects class dates and prices. certifications/index.md is only a redirect.
       if (pageData.relativePath.endsWith('/index.md') && pageData.relativePath !== 'certifications/index.md') {
@@ -94,11 +86,6 @@ export default defineConfig({
       }
     }
 
-    // Inject the decided OG Image (prevents duplicates from global config)
-    pageData.frontmatter.head.push(
-      ['meta', { property: 'og:image', content: ogImage }],
-      ['meta', { name: 'twitter:image', content: ogImage }]
-    );
   },
 
   // Head tags for SEO
@@ -113,7 +100,9 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:locale', content: 'en' }],
     ['meta', { property: 'og:site_name', content: 'Tech Certification Study Notes' }],
-    // Global OG Image handled dynamically in transformPageData to allow overrides
+    // One share image for every page (public/og-image.png); scripts/smoke-check.mjs checks that it exists
+    ['meta', { property: 'og:image', content: `${hostname}/og-image.png` }],
+    ['meta', { name: 'twitter:image', content: `${hostname}/og-image.png` }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { property: 'og:image:alt', content: 'Tech Certification Study Notes - Your journey to certification success' }],
@@ -483,6 +472,16 @@ export default defineConfig({
     theme: {
       light: 'github-light',
       dark: 'github-dark'
+    },
+    // Put the author line under the title of each study page, so readers meet it before the notes
+    config(md) {
+      const close = md.renderer.rules.heading_close
+      md.renderer.rules.heading_close = (tokens, idx, options, env, self) => {
+        const html = close ? close(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options)
+        const first = tokens.findIndex((t) => t.type === 'heading_close' && t.tag === 'h1')
+        const isStudyPage = /^certifications\/.+\//.test(env.relativePath ?? '')
+        return idx === first && isStudyPage ? `${html}<AuthorLine />\n` : html
+      }
     }
   },
 
